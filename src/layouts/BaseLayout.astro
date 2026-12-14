@@ -8,6 +8,23 @@ import Footer from "@/components/Footer.astro";
 <!doctype html>
 <html lang="pt-br" data-theme={siteConfig.defaultTheme}>
 	<head>
+		{siteConfig.googleAnalytcsID && (
+			<>
+				<script
+					is:inline
+					async
+					src={`https://www.googletagmanager.com/gtag/js?id=${siteConfig.googleAnalytcsID}`}
+				></script>
+				<script is:inline define:vars={{ googleAnalytcsID: siteConfig.googleAnalytcsID }}>
+					window.dataLayer = window.dataLayer || [];
+					function gtag() {
+						dataLayer.push(arguments);
+					}
+					gtag("js", new Date());
+					gtag("config", googleAnalytcsID);
+				</script>
+			</>
+		)}
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width" />
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
